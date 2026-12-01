@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [WhereToBuyController::class, 'index'])->name('where-to-buy');
 Route::permanentRedirect('/where-to-buy', '/');
+Route::get('/lahore-dealers', [WhereToBuyController::class, 'lahore'])->name('lahore-dealers');
 
 /*
 | Admin — a small authenticated back office for managing outlets and cities.

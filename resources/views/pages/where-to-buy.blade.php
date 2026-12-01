@@ -1,30 +1,45 @@
 @extends('layouts.public')
 
-@section('title', 'Where to Buy | Pakistan\'s Number One Fans Manufacturer in Lahore')
-@section('description', 'Find authorised Lahore Fan dealers and outlets across Pakistan — Lahore, Karachi, Faisalabad, Gujranwala, Peshawar and more. Locate the shop nearest you on the map.')
-@section('keywords', 'Lahore Fan, where to buy, dealers, outlets, Pakistan, Lahore, Karachi, Gujranwala, Faisalabad, ceiling fans, pedestal fans')
-@section('og_title', 'Where to Buy | Lahore Fan')
+@php
+    // Shared by the all-cities page and /lahore-dealers, which passes these in.
+    $isLahorePage = $isLahorePage ?? false;
+    $pageHeading = $isLahorePage ? 'Lahore Dealers' : 'Where to Buy';
+    $pageIntro = $isLahorePage
+        ? 'Lahore Fan products are available at authorised dealers across Lahore. Use the map to find the outlet nearest you, or allow location access to see the closest one.'
+        : 'Lahore Fan products are available at authorised dealers across Pakistan. Use the map to find the outlet nearest you, or allow location access to jump straight to your city.';
+@endphp
+
+@if ($isLahorePage)
+    @section('title', 'Lahore Dealers | Lahore Fan Outlets in Lahore')
+    @section('description', 'Find authorised Lahore Fan dealers and outlets in Lahore. Locate the shop nearest you on the map.')
+    @section('keywords', 'Lahore Fan, Lahore dealers, outlets, Lahore, ceiling fans, pedestal fans, where to buy')
+    @section('og_title', 'Lahore Dealers | Lahore Fan')
+@else
+    @section('title', 'Where to Buy | Pakistan\'s Number One Fans Manufacturer in Lahore')
+    @section('description', 'Find authorised Lahore Fan dealers and outlets across Pakistan — Lahore, Karachi, Faisalabad, Gujranwala, Peshawar and more. Locate the shop nearest you on the map.')
+    @section('keywords', 'Lahore Fan, where to buy, dealers, outlets, Pakistan, Lahore, Karachi, Gujranwala, Faisalabad, ceiling fans, pedestal fans')
+    @section('og_title', 'Where to Buy | Lahore Fan')
+@endif
 
 @section('content')
     {{-- Page banner: solid dark on mobile, banner photo (with overlay) on desktop --}}
     <section class="page-banner relative">
         <div class="hidden lg:absolute lg:inset-0 lg:block lg:bg-black/40"></div>
         <div class="lf-container relative py-10 text-center lg:py-24">
-            <h1 class="text-2xl font-bold capitalize text-white lg:text-4xl">Where to Buy</h1>
+            <h1 class="text-2xl font-bold capitalize text-white lg:text-4xl">{{ $pageHeading }}</h1>
             <nav class="mt-2 text-sm font-semibold" aria-label="Breadcrumb">
                 <a href="{{ config('brand.site_url') }}" class="text-white hover:text-accent">Home</a>
                 <span class="px-2 text-white/70">&rsaquo;</span>
-                <span class="text-accent">Where to Buy</span>
+                <span class="text-accent">{{ $pageHeading }}</span>
             </nav>
         </div>
     </section>
 
-    <div id="where-to-buy" class="lf-container py-10 lg:py-14">
+    <div id="where-to-buy" class="lf-container pt-10 pb-4 lg:pt-14 lg:pb-8">
         {{-- Intro --}}
         <div class="mb-5 text-center">
             <p class="mx-auto max-w-2xl text-body">
-                Lahore Fan products are available at authorised dealers across Pakistan.
-                Use the map to find the outlet nearest you, or allow location access to jump straight to your city.
+                {{ $pageIntro }}
             </p>
         </div>
 
@@ -51,15 +66,15 @@
         @else
             <div class="flex flex-col gap-6 lg:flex-row">
                 {{-- Store cards --}}
-                <div id="stores-container" class="w-full space-y-6 lg:max-h-[80vh] lg:w-1/2 lg:overflow-y-auto lg:pr-3">
+                <div id="stores-container" class="w-full space-y-3 lg:max-h-[80vh] lg:w-1/2 lg:overflow-y-auto lg:pr-3">
                     @foreach ($cities as $city)
-                        <section class="city-group" data-city-id="{{ $city['id'] }}"
+                        <details class="city-group" name="dealer-city" data-city-id="{{ $city['id'] }}" @if ($isLahorePage && $loop->first) open @endif
                                  data-lat="{{ $city['lat'] }}" data-lng="{{ $city['lng'] }}" data-zoom="{{ $city['zoom'] }}">
-                            <h2 class="city-header mb-3 flex items-center gap-2 text-lg font-bold uppercase tracking-wide text-ink">
-                                <span class="inline-block h-4 w-1 rounded bg-brand"></span>
-                                {{ $city['name'] }}
-                            </h2>
-                            <div class="space-y-3">
+                            <summary class="city-header">
+                                <h2>{{ $city['name'] }}</h2>
+                                <span class="city-toggle-icon" aria-hidden="true"></span>
+                            </summary>
+                            <div class="city-stores space-y-3">
                                 @foreach ($city['stores'] as $store)
                                     @php $featured = ! empty($store['is_featured']); @endphp
                                     <article @class([
@@ -99,7 +114,7 @@
                                     </article>
                                 @endforeach
                             </div>
-                        </section>
+                        </details>
                     @endforeach
                 </div>
 

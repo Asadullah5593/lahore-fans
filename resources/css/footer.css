@@ -1,199 +1,171 @@
+/* Footer measurements from lahorefan.com (Elementor footer 478).
+   Kept local to the footer so Bootstrap/Tailwind and Laravel stay untouched. */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500&display=swap');
+
+@font-face {
+    font-family: "LF Footer Muli";
+    src: url('../fonts/footer/muli-regular.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "LF Footer Nova";
+    src: url('../fonts/footer/NovaIcons.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+}
+@font-face {
+    font-family: "LF Footer Location";
+    src: url('../fonts/footer/dlicon.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+}
+
 .lf-footer {
-    --lf-green: #008242;
-    --lf-accent: #008242;
-    --lf-bg: #121212;
-    --lf-bg-bottom: #1a1a1a;
-    font-family:
-        "Manrope",
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        sans-serif;
-    background: var(--lf-bg);
+    --lf-footer-inset: 0px;
+    --lf-footer-padding: 90px;
+    --lf-footer-gap: 60px;
+    background: #222;
     color: #fff;
+    font-family: "LF Footer Muli", "Muli", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0;
 }
-.lf-footer * {
-    box-sizing: border-box;
-}
-
-.lf-footer__main {
-    padding: 30px 20px 0;
-}
+.lf-footer *, .lf-footer *::before, .lf-footer *::after { box-sizing: border-box; }
+.lf-footer__main { padding: 0 var(--lf-footer-inset); }
 .lf-footer__container {
-    max-width: 1300px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0 32px;
-}
-
-.lf-footer__logo {
-    display: inline-flex;
-    margin-bottom: 18px;
-}
-.lf-footer__logo img {
-    display: block;
-    height: 35px;
-    width: auto;
-}
-.lf-footer__desc {
-    margin: 0 0 20px;
-    color: #fff;
-    font-size: 14px;
-    line-height: 30px;
-}
-.lf-footer__call {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: var(--lf-footer-gap);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--lf-footer-padding) 0;
 }
-.lf-footer__call-icon {
-    width: 45px;
-    height: 45px;
-    flex: none;
-    color: var(--lf-green);
+.lf-footer__col {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    width: 20%;
+    min-width: 0;
+    gap: 20px;
 }
+.lf-footer__col--brand { width: 30%; }
+.lf-footer__logo { display: flex; width: 42%; margin: 0; }
+.lf-footer__logo img { display: block; width: 100%; height: auto; }
+.lf-footer__desc { margin: 0; color: #fff; font-size: 16px; line-height: 24px; }
+.lf-footer__call { display: flex; align-items: flex-start; gap: 15.25px; }
+.lf-footer__call-icon { display: block; flex: 0 0 41px; width: 41px; height: 41px; color: #017a3f; }
+.lf-footer__call > div { display: flex; flex-direction: column; align-items: flex-start; }
 .lf-footer__call-label {
     display: block;
-    font-size: 13px;
-    font-weight: 500;
+    margin: 7.5px 0;
+    font-size: 16px;
+    line-height: 26px;
     color: #fff;
-    margin-bottom: 2px;
-    text-decoration: none;
+    white-space: nowrap;
 }
 .lf-footer__call-number {
     display: block;
-    color: var(--lf-green);
-    font-size: 18px;
-    font-weight: 600;
+    margin: 0 0 32px -6.25px;
+    font-size: 20px;
+    line-height: 32.5px;
+    color: #008242;
+    white-space: nowrap;
 }
-
 .lf-footer__title {
-    margin: 0 0 20px;
-    font-size: 18px;
-    font-weight: 600;
-    color: #fff;
-}
-.lf-footer__links {
-    list-style: none;
     margin: 0;
-    padding: 0;
-}
-.lf-footer__links li:not(:last-child) {
-    margin-bottom: 10px;
-}
-.lf-footer__links--categories li:not(:last-child) {
-    margin-bottom: 0;
-}
-.lf-footer__links a {
-    display: block;
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    line-height: 30px;
-}
-.lf-footer__links a:hover {
-    color: var(--lf-accent);
-}
-
-.lf-footer__contact {
-    list-style: none;
-    margin: 0 0 20px;
-    padding: 0;
-}
-.lf-footer__contact li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-.lf-footer__contact li + li {
-    margin-top: 8px;
-}
-.lf-footer__contact .lf-icon {
-    width: 16px;
-    height: 16px;
-    flex: none;
-    margin-top: 3px;
+    font-family: "Outfit", serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 20px;
     color: #fff;
 }
-.lf-footer__contact a,
-.lf-footer__contact span {
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    line-height: 2.2;
-}
-.lf-footer__contact a:hover {
-    color: var(--lf-accent);
-}
-
-.lf-footer__social {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    list-style: none;
-    margin: 0 0 0 -5px;
-    padding: 0;
-}
+.lf-footer__links, .lf-footer__contact, .lf-footer__social { list-style: none; margin: 0; padding: 0; }
+.lf-footer__links li, .lf-footer__contact li { margin: 0; padding: 0; line-height: 26px; }
+.lf-footer__links li:not(:last-child), .lf-footer__contact li:not(:last-child) { padding-bottom: 4.5px; }
+.lf-footer__links li + li, .lf-footer__contact li + li { margin-top: 4.5px; }
+.lf-footer__links a { display: block; }
+.lf-footer__links a, .lf-footer__contact a { color: #fff; font-size: 16px; line-height: 26px; }
+.lf-footer__contact li { display: flex; align-items: center; gap: 10px; }
+.lf-footer__contact .lf-icon { display: block; flex: 0 0 17.5px; width: 17.5px; height: 14px; margin: 0; }
+.lf-footer__address br { display: none; }
+.lf-footer__social { display: flex; gap: 10px; align-items: center; }
 .lf-footer__social a {
-    display: flex;
+    display: inline-flex;
+    width: 45.12px;
+    height: 45.12px;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    border: 1px solid #ffffff38;
     border-radius: 50%;
-    background: var(--lf-green);
     color: #fff;
-    text-decoration: none;
+    background: transparent;
 }
-.lf-footer__social .lf-icon,
-.lf-footer__social i {
-    font-size: 16px;
-    line-height: 1;
+.lf-footer__social i { display: block; width: 16px; height: 16px; font-size: 16px; line-height: 16px; }
+.lf-footer__social i::before { display: block; line-height: 1; vertical-align: 0; }
+/* Use the same artwork as the reference, without modifying Blade markup. */
+.lf-footer__call-icon { background: url('../images/footer/headset.svg') left center / 41px 41px no-repeat; }
+.lf-footer__call-icon > *, .lf-footer__contact .lf-icon > * { visibility: hidden; }
+.lf-footer__contact li:first-child .lf-icon {
+    background: currentColor;
+    mask: url('../images/footer/phone.svg') left center / 14px 14px no-repeat;
 }
-
-.lf-footer__bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.13);
-    background: var(--lf-bg-bottom);
-    padding: 15px 20px 20px;
-    margin-top: 20px;
-}
-.lf-footer__bottom p {
-    max-width: 1300px;
-    margin: 0 auto;
-    /* Centred at every breakpoint, as on lahorefan.com. */
-    text-align: center;
+.lf-footer__contact li:nth-child(n + 2) .lf-icon { display: none; }
+.lf-footer__contact li:nth-child(n + 2)::before {
+    display: block;
+    flex: 0 0 17.5px;
+    width: 17.5px;
+    height: 14px;
     font-size: 14px;
-    color: #fff;
+    font-weight: 400;
+    line-height: 14px;
+    -webkit-font-smoothing: antialiased;
 }
+.lf-footer__contact li:nth-child(2)::before { content: '\e8be' / ''; font-family: 'LF Footer Nova'; }
+.lf-footer__contact li:nth-child(3)::before { content: '\e87d' / ''; font-family: 'LF Footer Location'; }
+.lf-footer__social i::before { content: ''; width: 100%; height: 100%; background: currentColor; mask: var(--lf-footer-icon) center / contain no-repeat; }
+.lf-footer__social .bi-facebook { --lf-footer-icon: url('../images/footer/facebook.svg'); }
+.lf-footer__social .bi-instagram { --lf-footer-icon: url('../images/footer/instagram.svg'); }
+.lf-footer__social .bi-youtube { --lf-footer-icon: url('../images/footer/youtube.svg'); }
+.lf-footer a { text-decoration: none; }
+.lf-footer a:hover { color: #008242; }
+.lf-footer__social a:hover { background: #fff; border-color: #fff; color: #008242; }
+.lf-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.lf-footer__bottom { border-top: 1px solid #ffffff2e; padding: 20px var(--lf-footer-inset); }
+.lf-footer__bottom p { position: relative; top: 2px; width: 50%; max-width: 720px; margin: 0 auto; color: #fff; text-align: center; font-size: 14px; line-height: 22.390625px; }
+.lf-footer__bottom a { color: inherit; }
 
+@media (max-width: 1599px) {
+    .lf-footer { --lf-footer-inset: 100px; --lf-footer-padding: 70px; }
+}
+@media (max-width: 1279px) {
+    .lf-footer { --lf-footer-inset: 80px; --lf-footer-padding: 50px; --lf-footer-gap: 30px; }
+    .lf-footer__container { flex-wrap: wrap; }
+    .lf-footer__col--brand { width: 48%; }
+    .lf-footer__col:nth-child(2) { width: 25%; }
+}
+@media (max-width: 1024px) {
+    .lf-footer { --lf-footer-inset: 60px; }
+    .lf-footer__social { gap: 5px; }
+    .lf-footer__social a { width: 39.2px; height: 39.2px; }
+    .lf-footer__social i { width: 14px; height: 14px; font-size: 14px; line-height: 14px; }
+}
 @media (max-width: 991px) {
-    .lf-footer__container {
-        grid-template-columns: 1fr;
-        row-gap: 40px;
-    }
+    .lf-footer { --lf-footer-inset: 40px; --lf-footer-gap: 4%; }
+    .lf-footer__col, .lf-footer__col:nth-child(2) { width: 48%; }
+    .lf-footer__col:nth-child(n + 3) { margin-top: 30px; }
 }
-
-/* ---- Desktop parity with lahorefan.com (values read from the live site's
-   Elementor CSS). Column widths are 25% / 25% / 22% / 28% with a 25px inset
-   per column (the Useful Links column is indented 95px on the left), and the
-   copyright line is centred. Scoped to desktop only so the mobile layout
-   above is untouched. ---- */
-@media (min-width: 992px) {
-    .lf-footer__container {
-        grid-template-columns: 25% 25% 22% 28%;
-        gap: 0;
-    }
-
-    /* 25px inset on all sides (Elementor: 5px column margin + 20px padding);
-       the vertical inset is what gives the footer its taller feel. */
-    .lf-footer__col {
-        padding: 25px;
-    }
-
-    .lf-footer__col:nth-child(2) {
-        padding-left: 95px;
-    }
+@media (max-width: 767px) {
+    .lf-footer { --lf-footer-inset: 25px; --lf-footer-padding: 40px; }
+    .lf-footer__col, .lf-footer__col:nth-child(2) { width: 100%; }
+    .lf-footer__col:nth-child(2) { margin-top: 30px; }
+    .lf-footer__bottom { padding-block: 15px; }
+    .lf-footer__bottom p { width: 100%; }
 }

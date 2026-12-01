@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Muli:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap');
 
 :root {
     --lf-green: #008241;
@@ -9,110 +9,155 @@
     --sofass-dropdown-accent: #ff8400;
     --sofass-button-green: #008241;
     --sofass-button-hover-bg: #e7e7e7;
-    --sofass-font: "Manrope", Helvetica, Arial, sans-serif;
+    --sofass-font: "Muli", sans-serif;
+}
+
+/* Keep navigation dropdowns above the banner at every screen width. */
+.site-header {
+    position: relative;
+    z-index: 1040;
 }
 
 .lf-header-inner {
-    max-width: 1300px;
+    max-width: none;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 0;
-    padding-right: 0;
+    padding-left: 20px;
+    padding-right: 15px;
 }
 
+/* ==============================================================
+   TOP INFO BAR (Matches Elementor: e-757115c / e-64f84ca / e-0f9b4d4)
+   Container: #008242, three equally sized flex columns
+   Each child: width: 100%, flex, justify-content: center, align-items: center, padding: 10px
+   ============================================================== */
 .lf-topbar {
-    background-color: var(--sofass-button-green);
-    color: #fff;
-    font-family: var(--sofass-font);
+    --lf-topbar-white: #fff;
+    background-color: #008242;
+    padding: 0px;
+    width: 100%;
 }
 
-.lf-mobile-bar .lf-logo img .lf-topbar .row-flex {
+.lf-topbar-grid {
+    padding: 0px;
+    background-color: #008242;
     display: flex;
+    justify-content: space-between;
+    min-height: 65px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    row-gap: 0.35rem;
-    column-gap: 1rem;
-    padding: 10px 0;
 }
 
-.lf-topbar .spacer {
+.lf-topbar-col {
     flex: 1 1 0;
-}
-
-.lf-topbar-message {
-    font-size: 15px;
-    font-weight: 600;
-    text-align: center;
-    margin-left: -20px;
-}
-
-.lf-topbar-right {
+    min-width: 0;
     display: flex;
+    flex-direction: row;
+    justify-content: center;
     align-items: center;
-    margin-right: -15px;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
 .lf-topbar-phone {
-    color: #fff;
+    color: var(--lf-topbar-white);
+    font-family: var(--sofass-font);
     text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 400;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 14px;
     white-space: nowrap;
-    margin-left: 30px;
 }
 
 .lf-topbar-phone i {
-    font-size: 20px;
+    font-size: 14px;
+    line-height: 1;
+    opacity: 1;
+    transform: translateY(1px);
+}
+
+.lf-topbar-phone span {
+    font-weight: 400;
+    padding-bottom: 2px;
 }
 
 .lf-topbar-phone:hover {
-    color: #fff;
-    opacity: 0.85;
+    color: var(--lf-topbar-white);
 }
+
+.lf-topbar-message {
+    color: var(--lf-topbar-white);
+    font-family: "Outfit", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
 .lf-social {
+    font-family: var(--sofass-font);
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
-    width: 180px;
-    margin-left: 25px;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
 }
 
 .lf-social a {
-    width: 30px;
-    height: 30px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
-    background-color: #fff;
-    color: var(--sofass-button-green);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: transparent;
+    color: var(--lf-topbar-white);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
+    font-size: 16px;
     text-decoration: none;
-    transition: opacity 0.15s ease;
+    transition: all 0.25s ease;
+    padding: 0;
 }
 
-.lf-social a:hover {
-    opacity: 0.8;
+.lf-social a i {
+    color: inherit;
+    font-size: 15px;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    flex: none;
+    line-height: 1;
 }
 
-@media (min-width: 768px) {
-    .lf-topbar .row-flex {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        flex-wrap: nowrap;
-        padding: 10px 0;
-        transform: translateX(-40px);
-    }
+.lf-social a i::before {
+    display: block;
+    line-height: 1;
+    vertical-align: 0;
+}
 
-    .lf-topbar-right {
-        justify-self: end;
-    }
+.lf-social a svg {
+    display: block;
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: inherit;
+    opacity: 1;
+    stroke-width: 2.4;
+}
+
+.lf-social a:hover,
+.lf-social a:focus-visible {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #008242;
+    border-color: rgba(255, 255, 255, 0.35);
 }
 
 .lf-main-nav {
@@ -123,7 +168,11 @@
 }
 
 .lf-main-nav .lf-header-inner {
-    min-height: 90px;
+    min-height: 97px;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 10px;
 }
 
 .lf-logo {
@@ -134,8 +183,9 @@
 }
 
 .lf-main-nav .lf-logo {
-    flex: 0 0 234px;
-    padding-left: 15px;
+    flex: 0 0 205px;
+    padding: 10px;
+    margin: 0;
 }
 
 .lf-logo img {
@@ -152,17 +202,18 @@
 
 @media (min-width: 1200px) {
     .lf-main-nav .lf-logo img {
-        width: 138px;
+        width: 150px;
     }
 }
 
 .lf-nav {
     flex-wrap: nowrap;
+    gap: 0;
     font-family: var(--sofass-font);
 }
 
 .lf-nav .nav-item {
-    padding: 0 7px;
+    padding: 0;
 }
 
 .lf-nav .nav-item:first-child {
@@ -171,7 +222,7 @@
 
 @media (min-width: 1200px) {
     .lf-nav .nav-item {
-        padding: 0 15px;
+        padding: 0;
     }
 
     .lf-nav .nav-item:first-child {
@@ -181,10 +232,11 @@
 
 .navbar-nav.lf-nav .nav-link {
     color: #1a1a1a;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: 0;
-    padding: 10px 0;
+    padding: 15px;
+    line-height: 16px;
     text-transform: none;
     white-space: nowrap;
     transition: all 0.2s ease-in-out;
@@ -197,7 +249,9 @@
 
 .lf-nav-wrap {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 10px;
     flex: 1 1 auto;
     min-width: 0;
 }
@@ -205,9 +259,10 @@
 .lf-cta-group {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-left: 15px;
+    gap: 11px;
+    margin-left: 0;
     flex-shrink: 0;
+    transform: translateX(-6px);
 }
 
 .lf-dropdown {
@@ -221,7 +276,17 @@
 }
 
 .lf-dropdown-toggle i {
+    display: inline-flex;
+    align-items: center;
     font-size: 10px;
+    line-height: 1;
+    transform: translateY(1px);
+}
+
+.lf-dropdown-toggle .bi-chevron-down::before {
+    display: block;
+    vertical-align: 0;
+    -webkit-text-stroke: 1px currentColor;
 }
 
 .lf-dropdown-menu {
@@ -230,14 +295,15 @@
     top: 100%;
     left: 0;
     z-index: 99;
-    min-width: 200px;
+    width: 220px;
+    min-width: 220px;
     margin: 0;
-    padding: 20px 30px;
+    padding: 0;
     list-style: none;
     background-color: #fff;
     border: none;
-    border-radius: 3px;
-    box-shadow: 0 0 18px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
     visibility: hidden;
     opacity: 0;
     transform-origin: 0 0;
@@ -253,247 +319,32 @@
 }
 
 .lf-dropdown-menu li {
-    margin: 0 0 8px;
+    margin: 0;
 }
 
-.lf-dropdown-menu li:last-child {
-    margin-bottom: 0;
+.lf-dropdown-menu li + li {
+    border-top: 1px solid #c6c6c6;
 }
 
 .lf-dropdown-menu a {
-    display: inline-block;
+    display: block;
     width: 100%;
-    padding: 0;
-    color: #666;
-    font-weight: 400;
-    font-size: 14px;
-    text-transform: uppercase;
+    padding: 12px 35px;
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 22px;
+    text-transform: none;
     background: transparent;
     text-decoration: none;
     white-space: nowrap;
     transition: all 0.2s ease-in-out;
 }
 
-.lf-dropdown-menu a:hover {
-    color: #0b7046;
-}
-
-/* ===== Mobile compact bar ===== */
-.lf-mobile-bar {
-    background-color: #fff;
-    padding: 0.65rem 1rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-.lf-icon-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 0;
-    background: transparent;
-    color: #1a1a1a;
-    font-size: 1.1rem;
-    padding: 0;
-    line-height: 1;
-    text-decoration: none;
-}
-
-/* Hamburger toggle gets a larger icon than the other mobile bar icons */
-.lf-mobile-bar .lf-icon-btn[data-bs-toggle="offcanvas"] {
-    font-size: 1.6rem;
-}
-
-/* Invisible spacer that replaces the removed cart icon, keeps the logo centered */
-.lf-mobile-bar-spacer {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-}
-
-/* ===== Navigation drawer ===== */
-.lf-offcanvas {
-    /* Bootstrap's default drawer width, capped so it never swallows the whole
-       screen on a narrow phone. (This read `min(40px, 85vw)` — a dropped zero —
-       which pinned the drawer to a 40px sliver on every device.) */
-    --bs-offcanvas-width: min(400px, 85vw);
-}
-
-.lf-offcanvas-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.65rem 1rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.lf-offcanvas-header .lf-icon-btn,
-.lf-offcanvas-header .lf-mobile-bar-spacer {
-    flex: 0 0 40px;
-}
-
-.lf-offcanvas-header .lf-logo {
-    flex: 1 1 auto;
-    display: flex;
-    justify-content: center;
-}
-
-.lf-offcanvas-header .lf-logo img {
-    padding-top: 5px;
-}
-
-.lf-offcanvas-body {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-}
-
-.lf-drawer-panels {
-    position: relative;
-    overflow: hidden;
-}
-
-.lf-drawer-panel-track {
-    display: flex;
-    width: 200%;
-    transition: transform 0.3s ease;
-}
-
-.lf-drawer-panels.is-shop-open .lf-drawer-panel-track {
-    transform: translateX(-50%);
-}
-
-.lf-drawer-panel {
-    width: 50%;
-    flex-shrink: 0;
-}
-
-.lf-drawer-back {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    width: 100%;
-    padding: 0.85rem 1.25rem;
-    border: 0;
-    border-bottom: 1px solid #eee;
-    color: #2f2f2f;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: color 0.2s ease-in-out;
-}
-
-.lf-drawer-back:hover {
-    background-color: #2f2f2f;
-    color: #fff;
-}
-
-.lf-drawer-back i {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #1a1a1a;
-    -webkit-text-stroke: 0.4px currentColor;
-}
-
-.lf-drawer-back:hover i {
-    color: #fff;
-}
-
-.lf-drawer-nav {
-    display: flex;
-    flex-direction: column;
-}
-
-.lf-drawer-item {
-    border-bottom: 1px solid #eee;
-    border-left: 2px solid transparent;
-}
-
-.lf-drawer-item a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 20px;
-    color: #1a1a1a;
-    font-family: var(--sofass-font);
-    font-weight: 700;
-    font-size: 13px;
-    line-height: 18.2px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    text-decoration: none;
-    transition: color 0.2s ease-in-out;
-}
-
-.lf-drawer-item a:hover {
-    color: #ff8400;
-}
-
-.lf-drawer-item a:hover i {
-    color: #ff8400;
-}
-
-.lf-drawer-item a i {
-    font-size: 0.9rem;
-    font-weight: 700;
-    -webkit-text-stroke: 0.6px currentColor;
-    color: #1a1a1a;
-}
-
-.lf-drawer-item.active {
-    border-left-color: var(--sofass-dropdown-accent);
-}
-
-.lf-drawer-item.active a {
-    color: var(--sofass-dropdown-accent);
-}
-
-.lf-drawer-footer {
-    margin-top: auto;
-    padding: 20px 15px 20px;
-    border-top: 1px solid #e6e6e6;
-    color: #666;
-    font-family: var(--sofass-font);
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 23.8px;
-}
-
-.lf-drawer-hotline {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: #666666;
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-}
-
-.lf-drawer-hotline i {
-    font-size: 1.4rem;
-    color: #666666;
-}
-
-.lf-drawer-hotline a {
-    color: var(--lf-green);
-    text-decoration: none;
-    font-weight: 700;
-}
-
-.lf-drawer-location {
-    margin-top: 0.75rem;
-}
-
-.lf-drawer-location a {
-    display: block;
-    color: #1a1a1a !important;
-    text-decoration: none !important;
-    transition: color 0.2s ease-in-out;
-}
-
-.lf-drawer-location a:hover {
-    color: #ff8400 !important;
+.lf-dropdown-menu a:hover,
+.lf-dropdown-menu a:focus-visible {
+    background-color: #f5f5f5;
+    color: #008242;
 }
 
 .btn-lf-outline {
@@ -513,20 +364,347 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px;
+    padding: 11px 24px;
     background-color: var(--sofass-button-green);
     color: #fff;
     border: none;
-    border-radius: 20px;
+    border-radius: 15px;
     font-family: var(--sofass-font);
     font-size: 15px;
-    font-weight: 400;
-    line-height: 1;
+    font-weight: 700;
+    line-height: 17px;
+    white-space: nowrap;
     text-align: center;
     transition: all 0.3s;
 }
 
 .btn-lf-solid:hover {
-    background-color: var(--sofass-button-hover-bg);
+    background-color: var(--sofass-button-green);
     color: #fff;
+}
+
+@media (min-width: 1200px) {
+    .lf-nav-wrap {
+        transform: translate(2px, 1px);
+    }
+
+    .lf-cta-group {
+        transform: translate(-4px, 0);
+    }
+
+    .lf-cta-group .btn-lf-solid {
+        padding-top: 9px;
+        padding-bottom: 13px;
+    }
+
+    .navbar-nav.lf-nav .nav-link {
+        padding-top: 11px;
+        padding-bottom: 19px;
+    }
+
+}
+
+@media (min-width: 1200px) and (max-width: 1299px) {
+    .lf-main-nav .lf-header-inner {
+        gap: 0;
+    }
+
+    .lf-main-nav .lf-logo {
+        flex-basis: 150px;
+    }
+
+    .lf-nav {
+        gap: 0;
+    }
+
+    .navbar-nav.lf-nav .nav-link {
+        font-size: 14px;
+        padding-inline: 12px;
+    }
+
+    .lf-cta-group .btn-lf-solid {
+        padding-inline: 20px;
+    }
+}
+
+.site-header a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+/* Mobile menu overlays the action row and page without changing header height. */
+.lf-mobile-header { position: relative; background: #fff; }
+.lf-mobile-bar { height: 80px; display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 0 0; }
+.lf-mobile-bar .lf-logo img { width: 150px; height: auto; }
+.lf-mobile-toggle { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: #000; font-size: 30px; line-height: 1; }
+.lf-mobile-toggle .lf-hamburger { display: block; position: relative; width: 22px; height: 22px; }
+.lf-mobile-toggle .lf-hamburger::before { content: ""; position: absolute; top: 0; left: 0; width: 22px; height: 4px; border-radius: 2px; background: currentColor; box-shadow: 0 6px 0 currentColor, 0 12px 0 currentColor, 0 18px 0 currentColor; }
+.lf-mobile-toggle[aria-expanded="true"] { font-size: 23px; }
+.lf-mobile-toggle .bi-x-square::before { -webkit-text-stroke: 0.6px currentColor; }
+.lf-mobile-actions { display: flex; align-items: center; justify-content: space-around; gap: 12px; height: 50px; padding: 5px 15px 10px; }
+.lf-mobile-actions .btn-lf-solid { padding: 9px 16px; }
+.lf-mobile-menu { position: absolute; top: 60px; left: 0; right: 0; background: #fff; z-index: 2; max-height: var(--lf-menu-height, calc(100dvh - 110px)); overflow-y: auto; overscroll-behavior: contain; }
+.lf-mobile-menu[hidden], .lf-mobile-submenu[hidden] { display: none; }
+.lf-mobile-menu ul { list-style: none; padding: 0; margin: 0; }
+.lf-mobile-menu-row { display: flex; align-items: stretch; border-bottom: 1px solid #c6c6c6; }
+.lf-mobile-menu a { display: block; flex: 1; padding: 15px; font-family: "Muli", sans-serif; font-size: 16px; font-weight: 700; line-height: 17px; color: #292929; text-decoration: none; }
+.lf-mobile-menu a.active, .lf-mobile-menu a:hover { color: #008242; }
+.lf-mobile-shop-toggle { flex: 0 0 50px; padding: 15px; border: 0; background: #fff; color: #292929; font-size: 10px; }
+.lf-mobile-shop-toggle .bi-chevron-down::before { -webkit-text-stroke: 0.7px currentColor; }
+.lf-mobile-shop-toggle[aria-expanded="true"] i { display: inline-block; transform: rotate(180deg); }
+.lf-mobile-submenu a { padding-left: 30px; border-bottom: 1px solid #ddd; background: #f7f7f7; }
+.lf-mobile-toggle:focus-visible, .lf-mobile-shop-toggle:focus-visible { outline: 2px solid #008242; outline-offset: -3px; }
+@media (min-width: 576px) and (max-width: 1199px) {
+    .lf-mobile-bar { height: 120px; }
+    .lf-mobile-bar .lf-logo { align-items: flex-start; }
+    .lf-mobile-bar .lf-logo img { width: 265px; height: calc(265px * 250 / 657); max-height: none; flex-shrink: 0; }
+    .lf-mobile-menu { top: 64px; }
+    .lf-mobile-header:has(.lf-mobile-toggle[aria-expanded="true"]) .lf-logo {
+        height: 48px;
+        overflow: hidden;
+    }
+}
+@media (max-width: 1199px) {
+    .lf-topbar-grid { min-height: 50px; }
+    .lf-topbar-col { padding: 8px 5px; }
+    .lf-topbar-phone { font-size: clamp(8px, 2.1vw, 14px); gap: 14px; font-weight: 400; }
+    .lf-topbar-phone i { font-size: 14px; }
+    .lf-topbar-message { font-size: 15px; line-height: 15px; white-space: normal; text-align: left; }
+    .lf-topbar-message span { max-width: 120px; }
+    .lf-social { gap: 8px; }
+    .lf-social a { width: 28px; height: 28px; font-size: 10px; }
+}
+@media (min-width: 576px) and (max-width: 1199px) {
+    .lf-topbar-grid { min-height: 48px; }
+    .lf-topbar-phone { font-size: 8px; }
+    .lf-topbar-message { white-space: nowrap; text-align: center; }
+    .lf-topbar-message span { max-width: none; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+    .lf-topbar-grid { min-height: 65px; }
+    .lf-topbar-phone { font-size: 16px; gap: 10px; }
+    .lf-topbar-message { font-size: 19px; line-height: 24px; }
+    .lf-social { gap: 10px; }
+    .lf-social a { width: 45px; height: 45px; font-size: 16px; }
+    .lf-main-nav .lf-header-inner {
+        min-height: 130px;
+        padding-inline: 30px;
+    }
+    .lf-main-nav .lf-logo { flex-basis: 160px; padding: 0; }
+    .lf-nav-wrap { position: relative; z-index: 2; padding: 5px 10px; }
+    .lf-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        max-width: 550px;
+    }
+    .lf-nav::after {
+        content: "";
+        flex-basis: 100%;
+        height: 0;
+        order: 1;
+    }
+    .lf-nav > .nav-item:nth-child(n + 6) { order: 2; }
+    .navbar-nav.lf-nav .nav-link {
+        padding: 14px 12px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .lf-cta-group { position: relative; z-index: 1; gap: 8px; transform: none; }
+    .lf-cta-group .btn-lf-solid {
+        padding: 11px 20px;
+        font-size: 13px;
+        line-height: 16px;
+    }
+    .lf-cta-group .btn-lf-solid:first-child {
+        width: 135px;
+        white-space: normal;
+    }
+}
+
+/* Header values measured against the live site at matching viewport sizes. */
+@font-face {
+    font-family: 'LF Header Muli';
+    src: url('../fonts/footer/muli-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'LF Header Muli';
+    src: url('../fonts/header/muli-bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+.site-header { --sofass-font: 'LF Header Muli', 'Muli', sans-serif; --sofass-button-green: #008242; }
+.lf-topbar-phone { gap: 13.5px; line-height: 26px; }
+.lf-topbar-phone span { padding-bottom: 0; }
+.lf-topbar-phone i { transform: none; }
+.lf-topbar-message { line-height: 19px; }
+.lf-social a { width: 45.12px; height: 45.12px; }
+.lf-social a i, .lf-social a svg { width: 16px; height: 16px; font-size: 16px; }
+.lf-social a i::before { content: ''; width: 100%; height: 100%; background: currentColor; mask: var(--lf-header-icon) center / contain no-repeat; }
+.lf-social .bi-facebook { --lf-header-icon: url('../images/footer/facebook.svg'); }
+.lf-social .bi-youtube { --lf-header-icon: url('../images/footer/youtube.svg'); }
+.lf-social a:has(svg)::before { content: ''; width: 16px; height: 16px; background: currentColor; mask: url('../images/footer/instagram.svg') center / contain no-repeat; }
+.lf-social a svg { display: none; }
+.lf-topbar-phone i::before { content: ''; display: block; width: 14px; height: 14px; background: currentColor; mask: url('../images/footer/phone.svg') center / contain no-repeat; }
+@media (min-width: 1280px) {
+    .lf-main-nav .lf-header-inner { min-height: 0; }
+    .lf-main-nav .lf-logo { flex: 0 1 auto; width: 16%; }
+    .lf-main-nav .lf-logo img { width: 80%; }
+    .lf-nav-wrap { flex: 0 1 auto; width: 66%; padding: 10px; transform: none; }
+    .navbar-nav.lf-nav .nav-link { padding: 15px; font-size: 16px; }
+    .lf-dropdown-toggle { gap: 8.765625px; }
+    .lf-cta-group { display: grid; grid-template-columns: 14fr 8fr; gap: 0; flex: 0 1 auto; width: 22%; min-width: 0; transform: none; }
+    .lf-cta-group .btn-lf-solid { justify-self: start; padding: 12px 24px; line-height: 15px; }
+}
+@media (max-width: 767px) {
+    .lf-topbar-col { padding: 10px; }
+    .lf-topbar-phone { font-size: 8px; line-height: 14px; }
+    .lf-topbar-message { line-height: 15px; }
+    .lf-social { gap: 5px; }
+    .lf-social a { width: 28px; height: 28px; }
+    .lf-social a i, .lf-social a:has(svg)::before { width: 10px; height: 10px; font-size: 10px; }
+    .lf-mobile-bar { height: auto; padding-top: 14px; }
+    .lf-mobile-bar .lf-logo { width: 50%; }
+    .lf-mobile-bar .lf-logo img { width: 80%; height: auto; }
+    .lf-mobile-actions { display: grid; grid-template-columns: 1fr 1fr; height: auto; gap: 0; padding: 14px 0 0; }
+    .lf-mobile-actions .btn-lf-solid { justify-self: center; padding: 10px 15px; line-height: 15px; }
+    .lf-mobile-actions .btn-lf-solid:first-child { justify-self: end; }
+}
+
+/* ==============================================================
+   RESPONSIVE: mobile & tablet header (< 992px)
+   Placed last so it wins over the earlier per-breakpoint values.
+   The logo bar has a fixed height (--lf-bar-h) and the dropdown
+   menu opens exactly below it.
+   ============================================================== */
+@media (max-width: 991.98px) {
+    .lf-mobile-header { --lf-bar-h: 92px; }
+
+    /* Top bar: phone | tagline | social */
+    .lf-topbar-grid { min-height: 0; padding: 0 12px; }
+    .lf-topbar-col { padding: 8px 4px; }
+    .lf-topbar-left { justify-content: flex-start; }
+    .lf-topbar-right { justify-content: flex-end; }
+    .lf-topbar-phone { font-size: 14px; line-height: 1.3; gap: 8px; }
+    .lf-topbar-message { font-size: 16px; line-height: 1.25; white-space: nowrap; text-align: center; }
+    .lf-topbar-message span { max-width: none; }
+    .lf-social { gap: 8px; }
+    .lf-social a { width: 34px; height: 34px; }
+    .lf-social a i, .lf-social a:has(svg)::before { width: 14px; height: 14px; font-size: 14px; }
+
+    /* Logo bar */
+    .lf-mobile-bar {
+        height: var(--lf-bar-h);
+        align-items: center;
+        padding: 0 20px;
+    }
+    .lf-mobile-bar .lf-logo { width: auto; height: auto; overflow: visible; align-items: center; }
+    .lf-mobile-bar .lf-logo img { width: 190px; max-width: 100%; height: auto; }
+    .lf-mobile-header:has(.lf-mobile-toggle[aria-expanded="true"]) .lf-logo { height: auto; overflow: visible; }
+    .lf-mobile-toggle { flex-shrink: 0; margin-right: -8px; }
+
+    /* Dealers Location / Ravian buttons */
+    .lf-mobile-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        height: auto;
+        padding: 0 20px 14px;
+    }
+    .lf-mobile-actions .btn-lf-solid,
+    .lf-mobile-actions .btn-lf-solid:first-child {
+        flex: 1 1 0;
+        max-width: 220px;
+        padding: 11px 14px;
+        font-size: 15px;
+        line-height: 16px;
+        justify-self: auto;
+    }
+
+    /* Dropdown menu opens right under the logo bar */
+    .lf-mobile-menu { top: var(--lf-bar-h); max-height: var(--lf-menu-height, calc(100dvh - var(--lf-bar-h))); }
+}
+
+@media (max-width: 767.98px) {
+    .lf-mobile-header { --lf-bar-h: 76px; }
+    .lf-mobile-bar { padding: 0 16px; }
+    .lf-mobile-bar .lf-logo img { width: 150px; }
+    .lf-mobile-actions { padding: 0 16px 12px; }
+    .lf-topbar-phone { font-size: 13px; }
+    .lf-topbar-message { font-size: 15px; }
+
+    /* Phones: one row — tagline left, phone right, vertically centred.
+       Social icons are hidden here only (still shown on tablet/desktop). */
+    .lf-topbar-grid { flex-wrap: nowrap; align-items: center; min-height: 44px; padding: 0 16px; gap: 10px; }
+    .lf-topbar-right { display: none; }
+    .lf-topbar-message { order: 1; flex: 1 1 auto; justify-content: flex-start; text-align: left; padding: 10px 0; }
+    .lf-topbar-left { order: 2; flex: 0 0 auto; justify-content: flex-end; padding: 10px 0; }
+    .lf-topbar-message span, .lf-topbar-phone { line-height: 1.2; }
+    .lf-topbar-phone { gap: 6px; }
+}
+
+@media (max-width: 575.98px) {
+    .lf-mobile-header { --lf-bar-h: 68px; }
+    .lf-topbar-grid { padding: 0 14px; }
+    .lf-topbar-message { font-size: 14px; }
+    .lf-topbar-phone { font-size: 12.5px; }
+    .lf-mobile-bar { padding: 0 14px; }
+    .lf-mobile-bar .lf-logo img { width: 130px; }
+    .lf-mobile-actions { gap: 10px; padding: 0 14px 12px; }
+    .lf-mobile-actions .btn-lf-solid,
+    .lf-mobile-actions .btn-lf-solid:first-child { padding: 10px 8px; font-size: 14px; }
+}
+
+/* Very narrow phones: keep both on one line by tightening the type */
+@media (max-width: 359.98px) {
+    .lf-topbar-grid { padding: 0 10px; gap: 6px; }
+    .lf-topbar-message { font-size: 12.5px; }
+    .lf-topbar-phone { font-size: 11.5px; gap: 5px; }
+    .lf-topbar-phone i::before { width: 12px; height: 12px; }
+}
+
+/* ==============================================================
+   RESPONSIVE: small desktop (992px – 1199px)
+   Keep the logo as is; shrink link text, link spacing and the two
+   buttons (scaling with the viewport) so everything sits on ONE line.
+   Overrides the earlier two-row layout for this range.
+   ============================================================== */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .lf-main-nav .lf-header-inner {
+        min-height: 90px;
+        padding-inline: 16px;
+        flex-wrap: nowrap;
+    }
+    .lf-nav-wrap { flex: 1 1 auto; min-width: 0; padding: 0 6px; justify-content: center; }
+    .lf-nav {
+        flex-wrap: nowrap;
+        max-width: none;
+    }
+    .lf-nav::after { content: none; }
+    .lf-nav > .nav-item:nth-child(n + 6) { order: 0; }
+    .navbar-nav.lf-nav .nav-link {
+        font-size: clamp(13px, 1.3vw, 14px);
+        font-weight: 700;
+        padding: 14px clamp(6px, 0.75vw, 10px);
+    }
+    .lf-dropdown-toggle { gap: 4px; }
+    .lf-cta-group { gap: 8px; flex-shrink: 0; }
+    .lf-cta-group .btn-lf-solid,
+    .lf-cta-group .btn-lf-solid:first-child {
+        width: auto;
+        white-space: nowrap;
+        font-size: clamp(12.5px, 1.25vw, 14px);
+        line-height: 16px;
+        padding: 10px clamp(12px, 1.4vw, 18px);
+    }
+}
+
+/* Top bar phone: centre the icon on the digits (not the taller line box),
+   which otherwise leaves the icon ~1.5px lower than the number. */
+.lf-topbar-phone i { transform: translateY(-1.5px); }
+@media (max-width: 767.98px) {
+    .lf-topbar-phone i { transform: translateY(-1.25px); }
 }
