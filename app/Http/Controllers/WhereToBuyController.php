@@ -20,6 +20,25 @@ class WhereToBuyController extends Controller
     }
 
     /**
+     * Same page as index(), limited to Lahore and its outlets. Filters the
+     * shared cached payload, so admin edits show up here with no extra cache.
+     */
+    public function lahore()
+    {
+        $cities = Cache::rememberForever(self::CACHE_KEY, fn () => $this->buildPayload());
+
+        $cities = array_values(array_filter(
+            $cities,
+            fn (array $city) => Str::lower(trim($city['name'])) === 'lahore',
+        ));
+
+        return View::make('pages.where-to-buy', [
+            'cities' => $cities,
+            'isLahorePage' => true,
+        ]);
+    }
+
+    /**
      * Build the ordered, city-grouped collection of active outlets.
      *
      * Only cities that have at least one active store are included. The result

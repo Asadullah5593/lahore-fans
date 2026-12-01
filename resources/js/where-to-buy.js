@@ -134,6 +134,13 @@ function focusStore(storeId) {
 
 // --- Geolocation + nearest city -------------------------------------------
 
+/** Keep only the selected city's dealers expanded, including older browsers. */
+function openCity(group) {
+    document.querySelectorAll('.city-group').forEach((cityGroup) => {
+        cityGroup.open = cityGroup === group;
+    });
+}
+
 function haversine(lat1, lng1, lat2, lng2) {
     const toRad = (d) => (d * Math.PI) / 180;
     const R = 6371; // km
@@ -226,6 +233,9 @@ function locateUser(userInitiated) {
             if (city) {
                 reorderCity(city.id);
                 highlightCity(city.id);
+                if (userInitiated) {
+                    openCity(document.querySelector(`.city-group[data-city-id="${city.id}"]`));
+                }
             }
         },
         (err) => {
@@ -244,6 +254,17 @@ function locateUser(userInitiated) {
 
 document.addEventListener('DOMContentLoaded', () => {
     initMap();
+
+    document.querySelectorAll('.city-group').forEach((group) => {
+        group.querySelector('summary').addEventListener('click', (event) => {
+            event.preventDefault();
+            if (group.open) {
+                group.open = false;
+            } else {
+                openCity(group);
+            }
+        });
+    });
 
     document.querySelectorAll('.store-card').forEach((card) => {
         card.addEventListener('click', () => {
